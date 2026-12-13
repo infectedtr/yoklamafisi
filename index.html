@@ -1078,6 +1078,76 @@
       return escapeHtml(str).replace(/\\n|\r?\n/g, '<br>');
     }
 
+    function sanitizeTeacherName(raw, knownCleanSet = null) {
+      let t = String(raw || '').trim();
+      if (!t || t === 'R') return '';
+      // Oda/Atölye sütunundan taşan baştaki rakamları temizle (örn: 1AHMET -> AHMET, 2ZAFER -> ZAFER)
+      t = t.replace(/^[0-9]+(?=[A-ZÇĞİÖŞÜ])/, '').trim();
+      // BİLİŞİM LABORATUVAR sütunundan taşan baştaki 'R' harfini temizle
+      if (t.length > 3 && (t[0] === 'R' || t[0] === 'r')) {
+        const rest = t.slice(1);
+        const isKnownRest = knownCleanSet && knownCleanSet.has(rest);
+        const isObviousPrefix = /^(?:AHMET|ALİ|AYŞEGÜL|AYŞE|HASAN|HÜSEYİN|SERHAT|İSMAİL|MEHMET|MUSTAFA|EROL|GÖKHAN|ZAFER|ŞENOL|BAYRAM|İDRİS|OSMAN|HALİL|HANİFE|HATİCE|HÜLYA|FETHİYE|YUSUF|YAŞAR|BÜNYAMİN|MURAT|DURSUN|DENİZ|ECEM|EMİNE|ESRA|EZGİ|FATMA|GÖZDE|GÜLÜMSER|KAYA|MAKBULE|MEDİNE|METİN|MÜSLÜM|NAZİK|NÜKET|NİLGÜN|ONUR|SEHER|SEMRA|SERAP|SERPİL|SÜLEYMAN|SİNAN|TARIK|YALÇIN|YASEMİN|ÇAĞDAŞ|İBRAHİM|ARİF|AYTAÇ|ABDULLAH|DURUSU|HİLAL)\b/i.test(rest);
+        const isDoubleConsonant = /^R[BCÇDFGĞHJKLMNPRSŞTVYZ]/i.test(t);
+        if (isKnownRest || isObviousPrefix || isDoubleConsonant) {
+          t = rest;
+        }
+      }
+      return t;
+    }
+
+    function sanitizeStoredData() {
+      const known = new Set();
+      Object.values(appData.pdf_data || {}).forEach(cls => {
+        if (!cls || !cls.gunler) return;
+        Object.values(cls.gunler).forEach(slots => {
+          (slots || []).forEach(s => {
+            if (s && s.ogretmen) known.add(s.ogretmen.trim());
+          });
+        });
+      });
+
+      let pdfFixed = false;
+      Object.values(appData.pdf_data || {}).forEach(cls => {
+        if (!cls || !cls.gunler) return;
+        Object.values(cls.gunler).forEach(slots => {
+          (slots || []).forEach(s => {
+            if (s && s.ogretmen) {
+              const cleaned = sanitizeTeacherName(s.ogretmen, known);
+              if (cleaned !== s.ogretmen) {
+                s.ogretmen = cleaned;
+                pdfFixed = true;
+              }
+            }
+          });
+        });
+      });
+      if (pdfFixed && localStorage.getItem('yoklama_pdf_data')) {
+        try { localStorage.setItem('yoklama_pdf_data', JSON.stringify(appData.pdf_data)); } catch (e) {}
+      }
+
+      let slipsFixed = false;
+      Object.values(appData.slips || {}).forEach(daySlips => {
+        (daySlips || []).forEach(slip => {
+          if (Array.isArray(slip.ogretmenler)) {
+            for (let i = 0; i < slip.ogretmenler.length; i++) {
+              const orig = slip.ogretmenler[i];
+              if (orig) {
+                const cleaned = sanitizeTeacherName(orig, known);
+                if (cleaned !== orig) {
+                  slip.ogretmenler[i] = cleaned;
+                  slipsFixed = true;
+                }
+              }
+            }
+          }
+        });
+      });
+      if (slipsFixed && localStorage.getItem('yoklama_slips')) {
+        try { localStorage.setItem('yoklama_slips', JSON.stringify(appData.slips)); } catch (e) {}
+      }
+    }
+
     function getEditablePlainText(el) {
       return (el.innerText || '').replace(/\r/g, '').trim();
     }
@@ -1281,6 +1351,10 @@
             appData.slips = {};
           }
         }
+
+        // Eski kayıtlarda Yer sütunundan taşan R/1/2 öneklerini otomatik temizle
+        sanitizeStoredData();
+        analyzePdfRelationships(appData.pdf_data);
 
         // Öğretmen popover klavye kısayolları
         const popInput = document.getElementById('teacherPopoverInput');
@@ -2266,13 +2340,13 @@
 
         const kodTokens = rowTokens.filter(it => it.x >= 76 && it.x < 122 && !(it.x < 77 && /^\d+$/.test(it.text)));
         const adTokens = rowTokens.filter(it => it.x >= 122 && it.x < hsColX - 4);
-        const yerTokens = rowTokens.filter(it => it.x >= hsColX + 10 && it.x < 304);
-        const ogrTokens = rowTokens.filter(it => it.x >= 304 && it.x < veliColX - 6);
+        const yerTokens = rowTokens.filter(it => it.x >= hsColX + 10 && it.x < 306);
+        const ogrTokens = rowTokens.filter(it => it.x >= 306 && it.x < veliColX - 6);
 
         const kod = kodTokens.map(t => t.text).join(' ').trim();
         const ad = adTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
         const yer = yerTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
-        const ogretmen = ogrTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
+        const ogretmen = sanitizeTeacherName(ogrTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim());
 
         if (kod) {
           if (!legend[kod]) legend[kod] = [];

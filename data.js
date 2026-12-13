@@ -604,15 +604,15 @@ const DEFAULT_SLIPS = {
         ""
       ],
       "ogretmenler": [
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
-        " HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
+        "HALİL\nSARAÇ",
         "",
         "",
         ""
@@ -8691,47 +8691,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "MAK BİL",
           "ad": "MAKİNA BİLGİSİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MAK BİL",
           "ad": "MAKİNA BİLGİSİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "2GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "",
@@ -8748,22 +8748,22 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "2AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -8868,42 +8868,42 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "",
@@ -8982,27 +8982,27 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "",
@@ -12012,22 +12012,22 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RSERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
+          "ogretmen": "SERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RSERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
+          "ogretmen": "SERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RSERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
+          "ogretmen": "SERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RSERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
+          "ogretmen": "SERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -12037,22 +12037,22 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RHÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
+          "ogretmen": "HÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RHÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
+          "ogretmen": "HÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RHÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
+          "ogretmen": "HÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RHÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
+          "ogretmen": "HÜSEYİN DOĞANLI(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -12126,52 +12126,52 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "SEEESA",
           "ad": "SEÇMELİ ELEKTRİK ELEKTRONİK ESASLARI",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "SEEESA",
           "ad": "SEÇMELİ ELEKTRİK ELEKTRONİK ESASLARI",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "SEEESA",
           "ad": "SEÇMELİ ELEKTRİK ELEKTRONİK ESASLARI",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "R"
+          "ogretmen": ""
         },
         {
           "kod": "",
@@ -12240,47 +12240,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "",
@@ -16086,47 +16086,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "PANMOB",
           "ad": "PANEL MOBİLYA ÜRETİMİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "REH",
           "ad": "REHBERLİK",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -16143,22 +16143,22 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "BİLMA",
           "ad": "BİLGİSAYAR KONTROLLÜ MAKİNALARDA ÜRETİM",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLMA",
           "ad": "BİLGİSAYAR KONTROLLÜ MAKİNALARDA ÜRETİM",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLMA",
           "ad": "BİLGİSAYAR KONTROLLÜ MAKİNALARDA ÜRETİM",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLMA",
           "ad": "BİLGİSAYAR KONTROLLÜ MAKİNALARDA ÜRETİM",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "",
@@ -16168,17 +16168,17 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "SMOİÇM",
           "ad": "SEÇMELİ BİLGİSAYARLI MOBİLYA İÇ MEKAN RE",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "SMOİÇM",
           "ad": "SEÇMELİ BİLGİSAYARLI MOBİLYA İÇ MEKAN RE",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "SMOİÇM",
           "ad": "SEÇMELİ BİLGİSAYARLI MOBİLYA İÇ MEKAN RE",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "SPRO-2",
@@ -16200,52 +16200,52 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "TASMAL",
           "ad": "TASARIM VE MALZEME BİLGİSİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "TASMAL",
           "ad": "TASARIM VE MALZEME BİLGİSİ",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SMOBUY",
           "ad": "SEÇMELİ MOBİLYA UYGULAMALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SMOBUY",
           "ad": "SEÇMELİ MOBİLYA UYGULAMALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SMOBUY",
           "ad": "SEÇMELİ MOBİLYA UYGULAMALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SMOBUY",
           "ad": "SEÇMELİ MOBİLYA UYGULAMALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SPBMOB",
           "ad": "SEÇMELİ PARK BAHÇE MOBİLYALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SPBMOB",
           "ad": "SEÇMELİ PARK BAHÇE MOBİLYALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SPBMOB",
           "ad": "SEÇMELİ PARK BAHÇE MOBİLYALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "SPBMOB",
           "ad": "SEÇMELİ PARK BAHÇE MOBİLYALARI",
-          "ogretmen": "1EROL YILDIRIM(ATÖYE ŞEFİ)"
+          "ogretmen": "EROL YILDIRIM(ATÖYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -16668,47 +16668,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "GRACAN",
           "ad": "GRAFİK VE CANLANDIRMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "REH",
           "ad": "REHBERLİK",
-          "ogretmen": "RSERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
+          "ogretmen": "SERHAT LÜTFİ GÜVEN(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RALİ OSMAN ÇAKAL"
+          "ogretmen": "ALİ OSMAN ÇAKAL"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RALİ OSMAN ÇAKAL"
+          "ogretmen": "ALİ OSMAN ÇAKAL"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RALİ OSMAN ÇAKAL"
+          "ogretmen": "ALİ OSMAN ÇAKAL"
         },
         {
           "kod": "BİLMOB",
           "ad": "MOBİL UYGULAMLAR",
-          "ogretmen": "RALİ OSMAN ÇAKAL"
+          "ogretmen": "ALİ OSMAN ÇAKAL"
         },
         {
           "kod": "",
@@ -16797,37 +16797,37 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "STROBK",
           "ad": "SEÇMELİ ROBOTİK UYGULAMALAR",
-          "ogretmen": "RHASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
+          "ogretmen": "HASAN BASRİ ÇELİK(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -16896,47 +16896,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "WEBTAB",
           "ad": "WEB TABANLI UYGULAMA GELİŞTİRME",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "",
@@ -17541,52 +17541,52 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "",
@@ -17598,52 +17598,52 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "",
@@ -17655,22 +17655,22 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "İŞLMES",
           "ad": "İŞLETMELERDE MESLEKİ EĞİTİM",
-          "ogretmen": "2ZAFER DÜŞMEZKALENDER(AL.ŞE"
+          "ogretmen": "ZAFER DÜŞMEZKALENDER(AL.ŞE"
         },
         {
           "kod": "",
@@ -19749,47 +19749,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "MAK BİL",
           "ad": "MAKİNA BİLGİSİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MAK BİL",
           "ad": "MAKİNA BİLGİSİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "MASMOB",
           "ad": "MASİF MOBİLYA ÜRETİMİ",
-          "ogretmen": "1AHMET YAVUZ(ATÖLYE ŞEFİ)"
+          "ogretmen": "AHMET YAVUZ(ATÖLYE ŞEFİ)"
         },
         {
           "kod": "",
@@ -19806,27 +19806,27 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "BİLTEMO",
           "ad": "BİLGİSAYARLI TEMEL MOBİLYA ÇİZİMİ",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "REH",
           "ad": "REHBERLİK",
-          "ogretmen": "1GÖKHAN KIYMIK"
+          "ogretmen": "GÖKHAN KIYMIK"
         },
         {
           "kod": "SPROJE",
@@ -20217,42 +20217,42 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "ROBKOD",
           "ad": "ROBOTİK VE KODLAMA",
-          "ogretmen": "RAYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
+          "ogretmen": "AYŞEGÜL KOCAÇİL(ALAN ŞEFİ)"
         },
         {
           "kod": "MAT5",
@@ -20331,47 +20331,47 @@ const PDF_CLASSES_DATA = {
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "NESTABP",
           "ad": "NESNE TABANLI PROGRAMLAMA",
-          "ogretmen": "RİSMAİL ARSLAN"
+          "ogretmen": "İSMAİL ARSLAN"
         },
         {
           "kod": "SPROJE",
           "ad": "SEÇMELİ PROJE TASARIMI VE UYGULAMALARI",
-          "ogretmen": "RAHMET YILDIZHAN"
+          "ogretmen": "AHMET YILDIZHAN"
         },
         {
           "kod": "SPROJE",
           "ad": "SEÇMELİ PROJE TASARIMI VE UYGULAMALARI",
-          "ogretmen": "RAHMET YILDIZHAN"
+          "ogretmen": "AHMET YILDIZHAN"
         },
         {
           "kod": "SPROJE",
           "ad": "SEÇMELİ PROJE TASARIMI VE UYGULAMALARI",
-          "ogretmen": "RAHMET YILDIZHAN"
+          "ogretmen": "AHMET YILDIZHAN"
         },
         {
           "kod": "SPROJE",
           "ad": "SEÇMELİ PROJE TASARIMI VE UYGULAMALARI",
-          "ogretmen": "RAHMET YILDIZHAN"
+          "ogretmen": "AHMET YILDIZHAN"
         },
         {
           "kod": "",
