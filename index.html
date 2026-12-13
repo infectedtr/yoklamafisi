@@ -342,6 +342,155 @@
         box-shadow: 0 6px 18px rgba(29,78,216,0.5);
         transform: translateY(-2px);
       }
+
+      /* Inline Düzenleme (Sadece Ekranda Görünür) */
+      .editable-field {
+        transition: background 0.15s, outline 0.15s;
+        border-radius: 2px;
+        cursor: text;
+      }
+      .editable-field:hover {
+        outline: 1px dashed #3b82f6;
+        background: rgba(219, 234, 254, 0.45);
+      }
+      .editable-field:focus {
+        outline: 1.5px solid #2563eb;
+        background: #fef9c3 !important;
+      }
+      .editable-teacher-cell {
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .editable-teacher-cell:hover {
+        background: #dbeafe !important;
+      }
+      .edit-hint-banner {
+        width: 100%;
+        max-width: 820px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        text-align: center;
+      }
+      .teacher-popover {
+        position: fixed;
+        z-index: 2000;
+        background: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 14px 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+        width: 310px;
+        display: none;
+      }
+      .teacher-popover h4 {
+        font-size: 0.85rem;
+        color: #1e293b;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .toast-notification {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        z-index: 3000;
+        background: #0f172a;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: all 0.25s ease;
+        pointer-events: none;
+        max-width: 460px;
+      }
+      .toast-notification.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .merged-banner-box {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .merged-banner-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #166534;
+        margin-bottom: 8px;
+      }
+      .merged-btn-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .merged-pick-btn {
+        background: white;
+        border: 1px solid #22c55e;
+        color: #15803d;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .merged-pick-btn:hover {
+        background: #16a34a;
+        color: white;
+      }
+      .picker-btn.is-empty-day {
+        opacity: 0.5;
+      }
+      .badge-group {
+        display: inline-block;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 4px;
+        margin-top: 2px;
+      }
+      .badge-merged {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 4px;
+        margin-top: 2px;
+      }
+      .btn-add-all-groups {
+        margin-top: 4px;
+        padding: 3px 6px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .btn-add-all-groups:hover {
+        background: #1d4ed8;
+      }
     }
 
     /* =========================================================
@@ -377,6 +526,14 @@
         width: 100% !important;
       }
       .no-print { display: none !important; }
+      .editable-field, .editable-teacher-cell {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+      .editable-field:focus, .editable-field:hover {
+        background: transparent !important;
+        outline: none !important;
+      }
       .main-container { margin: 0 !important; padding: 0 !important; max-width: none !important; }
       .preview-wrapper { background: none !important; padding: 0 !important; margin: 0 !important; gap: 0 !important; }
       .a5-page {
@@ -603,6 +760,27 @@
   <!-- Sayfanın Başına Dön Butonu -->
   <button id="btnScrollTop" class="no-print" onclick="scrollToTop()" title="Sayfanın Başına Dön">↑</button>
 
+  <!-- Hızlı Öğretmen Düzenleme Balonu (Fiş Üzerinden Tıklandığında) -->
+  <div id="teacherQuickPopover" class="teacher-popover no-print">
+    <h4>
+      <span>👤 Öğretmen Düzenle</span>
+      <button class="btn-del-slip" onclick="closeTeacherPopover()" style="font-size:1rem; padding:0 4px;">✕</button>
+    </h4>
+    <div style="font-size:0.74rem; color:#64748b; margin-bottom:8px;" id="teacherPopoverContext"></div>
+    <input type="text" id="teacherPopoverInput" list="teachersDatalist" class="form-control" style="padding:7px 10px; font-size:0.86rem; margin-bottom:8px;" placeholder="Öğretmen adı yazın veya seçin...">
+    <label id="teacherPopoverApplyAllWrap" style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:#1e293b; cursor:pointer; margin-bottom:10px; font-weight:600;">
+      <input type="checkbox" id="teacherPopoverApplyAll" checked>
+      Tüm fişlerdeki bu öğretmeni güncelle
+    </label>
+    <div style="display:flex; justify-content:flex-end; gap:6px;">
+      <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="closeTeacherPopover()">İptal</button>
+      <button class="btn btn-primary" style="padding:5px 12px; font-size:0.78rem;" onclick="saveTeacherPopover()">💾 Kaydet</button>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toastNotification" class="toast-notification no-print"></div>
+
   <!-- Yazdırma & Sayfa Seçim Modalı -->
   <div id="printModal" class="modal-backdrop no-print" style="display:none;">
     <div class="modal-box">
@@ -710,10 +888,10 @@
         <label>Değişiklik Kapsamı</label>
         <div style="display:flex; gap:16px; font-size:0.88rem; color:#334155; margin-top:6px;">
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:normal; text-transform:none;">
-            <input type="radio" name="replaceScope" value="ACTIVE_DAY" checked> Sadece Bu Gün (<span id="scopeActiveDayText"></span>)
+            <input type="radio" name="replaceScope" value="ALL_WEEK" checked> Tüm Hafta (5 Gün + Ders Programı)
           </label>
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:normal; text-transform:none;">
-            <input type="radio" name="replaceScope" value="ALL_WEEK"> Tüm Hafta (5 Gün)
+            <input type="radio" name="replaceScope" value="ACTIVE_DAY"> Sadece Bu Gün (<span id="scopeActiveDayText"></span>)
           </label>
         </div>
       </div>
@@ -776,16 +954,21 @@
         <h3>Ders Programı PDF'i Yükle (Tarayıcıda Çalışır)</h3>
         <button class="btn-del-slip" onclick="closePdfModal()" style="font-size:1.2rem;">✕</button>
       </div>
-      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px; line-height:1.4;">
-        Okul idaresinden gelen güncel <b>SINIFLAR DERS PROGRAMI.pdf</b> dosyasını seçin.
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:12px; line-height:1.45;">
+        Okul idaresinden gelen güncel <b>SINIFLAR DERS PROGRAMI.pdf</b> dosyasını seçin. Sistem tüm sınıfları, <b>grupları (2. / 3. Grup)</b> ve <b>birleştirilmiş sınıfları</b> otomatik tespit ederek tarayıcı hafızasına kaydeder.
       </p>
-      <input type="file" id="pdfFileInput" accept=".pdf" class="form-control" style="margin-bottom:16px;">
-      <div id="pdfProgressArea" style="display:none; margin-bottom:16px;">
+      <input type="file" id="pdfFileInput" accept=".pdf" class="form-control" style="margin-bottom:12px;">
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; color:#1e293b; cursor:pointer; margin-bottom:14px; font-weight:600;">
+        <input type="checkbox" id="chkSyncExistingSlips" checked>
+        Mevcut fişlerin ders ve öğretmen bilgilerini yeni PDF'e göre güncelle
+      </label>
+      <div id="pdfProgressArea" style="display:none; margin-bottom:14px;">
         <div style="font-size:0.85rem; font-weight:600; color:#2563eb; margin-bottom:6px;" id="pdfProgressText">Sayfalar işleniyor: 0 / 0</div>
         <div style="width:100%; height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
           <div id="pdfProgressBar" style="width:0%; height:100%; background:#2563eb; transition:width 0.15s;"></div>
         </div>
       </div>
+      <div id="pdfSummaryArea" style="display:none; margin-bottom:14px; padding:12px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; font-size:0.82rem; color:#166534; line-height:1.5;"></div>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="btn btn-outline" onclick="closePdfModal()">İptal</button>
         <button class="btn btn-primary" id="btnUploadPdf" onclick="uploadPdfClientSide()">PDF'i Tara ve Güncelle</button>
@@ -816,6 +999,16 @@
         <button class="filter-pill" onclick="setGradeFilter('12')">12. Sınıf</button>
       </div>
 
+      <div class="filter-pills" id="specialFilterContainer">
+        <span style="font-size:0.8rem; font-weight:700; color:#475569; margin-right:4px;">Durum:</span>
+        <button class="filter-pill active" data-val="ALL" onclick="setSpecialFilter('ALL')">Tümü</button>
+        <button class="filter-pill" data-val="HAS_LESSONS" onclick="setSpecialFilter('HAS_LESSONS')">📚 Bu Gün Dersi Olan</button>
+        <button class="filter-pill" data-val="GROUPED" onclick="setSpecialFilter('GROUPED')">👥 Gruplu Sınıflar</button>
+        <button class="filter-pill" data-val="MERGED" onclick="setSpecialFilter('MERGED')">🔗 Birleştirilmiş</button>
+      </div>
+
+      <div id="mergedClassesBanner" class="merged-banner-box" style="display:none;"></div>
+
       <div class="classes-picker-grid" id="pickerGrid"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
@@ -831,16 +1024,63 @@
     const TR_DAY_MAP = { 'PAZARTESİ': 'Pazartesi', 'SALI': 'Salı', 'ÇARŞAMBA': 'Çarşamba', 'PERŞEMBE': 'Perşembe', 'CUMA': 'Cuma' };
     const ROMAN_NUMS = ['I.', 'II.', 'III.', 'IV.', 'V.', 'VI.', 'VII.', 'VIII.', 'IX.', 'X.', 'XI.'];
 
+    const DEFAULT_CONFIG = {
+      govTc: 'T.C.',
+      govValilik: 'AFYONKARAHİSAR VALİLİĞİ',
+      schoolName: 'Merkez / Afyonkarahisar Şehit Yunus Çiçek Mesleki Ve Teknik Anadolu Lisesi Müdürlüğü',
+      docTitle: 'ÖĞRENCİ GÜNLÜK YOKLAMA FİŞİ',
+      footerText: 'Bu kağıdı son derse giren öğretmen idareye verecektir.',
+      lessonHeaders: ROMAN_NUMS.map(r => `${r}\nDers`)
+    };
+
     let appData = {
       slips: {},
       pdf_classes: [],
       pdf_data: {},
-      config: {}
+      config: JSON.parse(JSON.stringify(DEFAULT_CONFIG))
+    };
+
+    let pdfMeta = {
+      classInfo: {},
+      groups: {},
+      mergedByDay: {}
     };
 
     let activeDay = 'PAZARTESİ';
     let currentProgFilter = 'ALL';
     let currentGradeFilter = 'ALL';
+    let currentSpecialFilter = 'ALL';
+    let activeTeacherPopoverState = null;
+    let toastTimer = null;
+
+    function showToast(msg, duration = 3600) {
+      const el = document.getElementById('toastNotification');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegExp(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function textToHtmlLines(str) {
+      return escapeHtml(str).replace(/\\n|\r?\n/g, '<br>');
+    }
+
+    function getEditablePlainText(el) {
+      return (el.innerText || '').replace(/\r/g, '').trim();
+    }
 
     const ALAN_MAP = {
       'A': { alan: 'MAKİNE VE TASARIM TEKNOLOJİSİ ALANI', dal: 'Makine Bakım Onarım' },
@@ -869,7 +1109,7 @@
       return { prog, grade };
     }
 
-    function generateTitleAndDal(code) {
+    function generateTitleAndDal(code, groupLabelOverride = '') {
       const { prog, grade } = analyzeClass(code);
       let cleanSube = code.replace(/^(?:AMP|ATP|A)?(?:9|10|11|12)[\-_]?/i, '');
       if (!cleanSube) cleanSube = code;
@@ -877,9 +1117,102 @@
       const firstChar = cleanSube.charAt(0).toUpperCase();
       const meta = ALAN_MAP[firstChar] || { alan: 'MESLEK VE TEKNİK ALANI', dal: 'Genel Dal' };
 
+      const info = pdfMeta.classInfo[code];
+      let groupSuffix = '';
+      if (groupLabelOverride) {
+        groupSuffix = ` (${groupLabelOverride})`;
+      } else if (info && info.isGroup && info.groupNo > 1) {
+        groupSuffix = ` (${info.groupNo}. Grup)`;
+      }
+
       const fullTitle = `Sınıf: ${prog} - ${grade}. Sınıf / ${cleanSube} Şubesi ${meta.alan}`;
-      const dalTitle = `Dalı: ${meta.dal}`;
-      return { fullTitle, dalTitle, sube: cleanSube };
+      const dalTitle = `Dalı: ${meta.dal}${groupSuffix}`;
+      return { fullTitle, dalTitle, sube: cleanSube, prog, grade, meta };
+    }
+
+    function generateMergedTitleAndDal(codes) {
+      const parts = codes.map(c => generateTitleAndDal(c));
+      const first = parts[0];
+      const subeler = parts.map(p => p.sube).join(' - ');
+      const uniqueAlanlar = Array.from(new Set(parts.map(p => p.meta.alan)));
+      const uniqueDallar = Array.from(new Set(parts.map(p => p.meta.dal)));
+      const alanText = uniqueAlanlar.length === 1
+        ? uniqueAlanlar[0]
+        : uniqueAlanlar.map(a => a.replace(/\s+ALANI$/i, '')).join(' VE ') + ' ALANLARI';
+      const fullTitle = `Sınıf: ${first.prog} - ${first.grade}. Sınıf / ${subeler} Şubesi ${alanText}`;
+      const dalTitle = `Dalı: ${uniqueDallar.join(' / ')}`;
+      return { fullTitle, dalTitle };
+    }
+
+    function analyzePdfRelationships(pdfData) {
+      const classInfo = {};
+      const groups = {};
+      const mergedByDay = {};
+      const allCodes = Object.keys(pdfData || {});
+      const codeSet = new Set(allCodes);
+
+      // 1. Alt grupları tespit et (örn: AMP9A -> AMP9A2, AMP9A3; 11-E -> 11-E2; 12-E -> 12-E2, 12-E3)
+      allCodes.forEach(code => {
+        const m = code.match(/^(.+?)([234])$/);
+        if (m && codeSet.has(m[1])) {
+          const parent = m[1];
+          const grpNo = parseInt(m[2], 10);
+          classInfo[code] = { isGroup: true, parentClass: parent, groupNo: grpNo, subGroups: [] };
+          if (!groups[parent]) groups[parent] = [parent];
+          groups[parent].push(code);
+        } else {
+          classInfo[code] = { isGroup: false, parentClass: code, groupNo: 1, subGroups: [] };
+        }
+      });
+
+      Object.keys(groups).forEach(parent => {
+        groups[parent].sort((a, b) => a.localeCompare(b, 'tr'));
+        if (classInfo[parent]) {
+          classInfo[parent].subGroups = groups[parent].filter(c => c !== parent);
+        }
+      });
+
+      // 2. Gün bazlı birleştirilmiş sınıfları tespit et (aynı gün, aynı ders + öğretmen + oda)
+      const trDays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+      trDays.forEach(trDay => {
+        const sigMap = {};
+        allCodes.forEach(code => {
+          const info = classInfo[code];
+          if (info && info.isGroup) return; // Alt grupları ayrı birleştirilmiş sınıf sayma
+          const slots = (pdfData[code] && pdfData[code].gunler && pdfData[code].gunler[trDay]) || [];
+          const nonEmpty = slots.filter(s => s && (s.kod || s.ad));
+          if (nonEmpty.length < 2) return;
+
+          const sig = slots.slice(0, 11).map(s => {
+            if (!s || !(s.kod || s.ad)) return '';
+            const k = (s.kod || s.ad || '').trim().toUpperCase();
+            const o = (s.ogretmen || '').trim().toUpperCase();
+            const r = (s.oda || '').trim().toUpperCase();
+            return `${k}|${o}|${r}`;
+          }).join(';;');
+
+          if (!sigMap[sig]) sigMap[sig] = [];
+          sigMap[sig].push(code);
+        });
+
+        const dayMerged = [];
+        Object.values(sigMap).forEach(clist => {
+          if (clist.length > 1) {
+            clist.sort((a, b) => a.localeCompare(b, 'tr'));
+            // Odayı bul
+            const firstSlots = (pdfData[clist[0]].gunler[trDay] || []);
+            const rooms = Array.from(new Set(firstSlots.map(s => (s && s.oda) ? s.oda.trim() : '').filter(Boolean)));
+            dayMerged.push({
+              classes: clist,
+              label: clist.join(' + '),
+              room: rooms.join(', ')
+            });
+          }
+        });
+        mergedByDay[trDay] = dayMerged;
+      });
+
+      pdfMeta = { classInfo, groups, mergedByDay };
     }
 
     function getCurrentMonday() {
@@ -898,6 +1231,19 @@
       document.getElementById('weekDate').value = getCurrentMonday();
 
       try {
+        const savedConfig = localStorage.getItem('yoklama_config');
+        if (savedConfig) {
+          try {
+            const parsedCfg = JSON.parse(savedConfig);
+            appData.config = Object.assign({}, DEFAULT_CONFIG, parsedCfg);
+            if (!Array.isArray(appData.config.lessonHeaders) || appData.config.lessonHeaders.length < 11) {
+              appData.config.lessonHeaders = DEFAULT_CONFIG.lessonHeaders.slice();
+            }
+          } catch (e) {
+            appData.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          }
+        }
+
         const customPdfData = localStorage.getItem('yoklama_pdf_data');
         if (customPdfData) {
           try {
@@ -911,6 +1257,8 @@
           appData.pdf_data = typeof PDF_CLASSES_DATA !== 'undefined' ? PDF_CLASSES_DATA : {};
           appData.pdf_classes = typeof PDF_CLASSES_LIST !== 'undefined' ? PDF_CLASSES_LIST : Object.keys(appData.pdf_data);
         }
+
+        analyzePdfRelationships(appData.pdf_data);
 
         const savedSlips = localStorage.getItem('yoklama_slips');
         let loaded = false;
@@ -934,6 +1282,25 @@
           }
         }
 
+        // Öğretmen popover klavye kısayolları
+        const popInput = document.getElementById('teacherPopoverInput');
+        if (popInput) {
+          popInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              saveTeacherPopover();
+            } else if (e.key === 'Escape') {
+              closeTeacherPopover();
+            }
+          });
+        }
+        document.addEventListener('mousedown', (e) => {
+          const pop = document.getElementById('teacherQuickPopover');
+          if (pop && pop.style.display === 'block' && !pop.contains(e.target) && !e.target.closest('.editable-teacher-cell')) {
+            closeTeacherPopover();
+          }
+        });
+
         renderDaysTabs();
         renderCurrentDay();
       } catch (err) {
@@ -942,14 +1309,16 @@
     }
 
     function resetToDefaults() {
-      if (confirm("Tüm sınıf ve gün seçimlerini orijinal varsayılan ayarlara sıfırlamak istiyor musunuz?")) {
+      if (confirm("Tüm sınıf seçimleri, başlık/alt bilgi düzenlemeleri ve gün ayarlarını orijinal varsayılan ayarlara sıfırlamak istiyor musunuz?")) {
         localStorage.removeItem('yoklama_slips');
+        localStorage.removeItem('yoklama_config');
+        appData.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         if (typeof DEFAULT_SLIPS !== 'undefined') {
           appData.slips = JSON.parse(JSON.stringify(DEFAULT_SLIPS));
         }
         renderDaysTabs();
         renderCurrentDay();
-        alert("✓ Seçimler başarıyla varsayılana sıfırlandı.");
+        showToast("✓ Seçimler ve fiş ayarları varsayılana sıfırlandı.");
       }
     }
 
@@ -1063,57 +1432,62 @@
       autoSave();
     }
 
-    function generateSlipHTML(slipData, dayName) {
-      const dateText = getFormattedDateForDay(dayName);
-      
+    function generateSlipHTML(slipData, dayName, slipIndex) {
+      const cfg = appData.config || DEFAULT_CONFIG;
+      const dateText = (slipData.tarih && slipData.tarih.trim()) ? slipData.tarih.trim() : getFormattedDateForDay(dayName);
+      const safeDay = escapeHtml(dayName);
+
       let lessonNumsTh = '';
       let lessonNamesTd = '';
+      let absenceColumns = '';
       let teachersTd = '';
 
       for (let c = 0; c < 11; c++) {
-        const num = ROMAN_NUMS[c] || (c + 1) + '.';
-        const lesson = (slipData.dersler && slipData.dersler[c]) ? slipData.dersler[c].split('\\n').join('<br>').split(String.fromCharCode(10)).join('<br>') : '';
+        const hdrRaw = (cfg.lessonHeaders && cfg.lessonHeaders[c]) ? cfg.lessonHeaders[c] : `${ROMAN_NUMS[c] || (c + 1) + '.'}\nDers`;
+        const hdrHtml = textToHtmlLines(hdrRaw);
+
+        const lessonRaw = (slipData.dersler && slipData.dersler[c]) ? slipData.dersler[c] : '';
+        const lessonHtml = textToHtmlLines(lessonRaw);
+
+        const noteRaw = (slipData.notlar && slipData.notlar[c]) ? slipData.notlar[c] : '';
+        const noteHtml = textToHtmlLines(noteRaw);
+
         const teacherRaw = (slipData.ogretmenler && slipData.ogretmenler[c]) ? slipData.ogretmenler[c].trim() : '';
-        let teacher = '';
+        let teacherHtml = '';
         if (teacherRaw) {
-          let formattedName = teacherRaw.split(',').join('<br>');
+          let formattedName = escapeHtml(teacherRaw).split(',').join('<br>');
           formattedName = formattedName.replace(/\(([^)]+)\)/g, '<br>($1)');
-          
-          teacher = `
+          teacherHtml = `
             <div class="teacher-cell-container">
               <span class="teacher-rotated-text">${formattedName}</span>
             </div>
           `;
         }
 
-        lessonNumsTh += `<th>${num}<br>Ders</th>`;
-        lessonNamesTd += `<td>${lesson}</td>`;
-        teachersTd += `<td>${teacher}</td>`;
-      }
-
-      let absenceColumns = '';
-      for (let c = 0; c < 11; c++) {
-        absenceColumns += `<td class="row-absence-cell"></td>`;
+        lessonNumsTh += `<th class="editable-field" contenteditable="true" title="Ders başlığını düzenle" onblur="onLessonHeaderEdit(${c}, this)">${hdrHtml}</th>`;
+        lessonNamesTd += `<td class="editable-field" contenteditable="true" title="Ders adını düzenle" onblur="onSlipArrayEdit('${safeDay}', ${slipIndex}, 'dersler', ${c}, this)">${lessonHtml}</td>`;
+        absenceColumns += `<td class="row-absence-cell editable-field" contenteditable="true" title="İsteğe bağlı not yazılabilir (örn: STAJ, SINAV)" onblur="onSlipArrayEdit('${safeDay}', ${slipIndex}, 'notlar', ${c}, this)">${noteHtml}</td>`;
+        teachersTd += `<td class="editable-teacher-cell" title="Tıkla: Öğretmen adını değiştir (tüm fişlere uygulanır)" onclick="openTeacherPopover(event, '${safeDay}', ${slipIndex}, ${c})">${teacherHtml}</td>`;
       }
 
       return `
       <div class="a5-page">
         <div>
           <div class="slip-header">
-            <div class="gov-tc">T.C.</div>
-            <div class="gov-valilik">AFYONKARAHİSAR VALİLİĞİ</div>
-            <div class="school-name">Merkez / Afyonkarahisar Şehit Yunus Çiçek Mesleki Ve Teknik Anadolu Lisesi Müdürlüğü</div>
-            <div class="doc-title">ÖĞRENCİ GÜNLÜK YOKLAMA FİŞİ</div>
+            <div class="gov-tc editable-field" contenteditable="true" title="Üst başlığı düzenle (tüm fişlere uygulanır)" onblur="onConfigFieldEdit('govTc', this)">${escapeHtml(cfg.govTc)}</div>
+            <div class="gov-valilik editable-field" contenteditable="true" title="Valilik adını düzenle (tüm fişlere uygulanır)" onblur="onConfigFieldEdit('govValilik', this)">${escapeHtml(cfg.govValilik)}</div>
+            <div class="school-name editable-field" contenteditable="true" title="Okul adını düzenle (tüm fişlere uygulanır)" onblur="onConfigFieldEdit('schoolName', this)">${escapeHtml(cfg.schoolName)}</div>
+            <div class="doc-title editable-field" contenteditable="true" title="Belge başlığını düzenle (tüm fişlere uygulanır)" onblur="onConfigFieldEdit('docTitle', this)">${escapeHtml(cfg.docTitle)}</div>
           </div>
 
           <div class="slip-subinfo">
             <div class="subinfo-left">
-              <div>${slipData.sinif}</div>
-              <div>${slipData.dal || ''}</div>
+              <div class="editable-field" contenteditable="true" title="Sınıf başlığını düzenle" onblur="onSlipFieldEdit('${safeDay}', ${slipIndex}, 'sinif', this)">${escapeHtml(slipData.sinif || '')}</div>
+              <div class="editable-field" contenteditable="true" title="Dal / Grup bilgisini düzenle" onblur="onSlipFieldEdit('${safeDay}', ${slipIndex}, 'dal', this)">${escapeHtml(slipData.dal || '')}</div>
             </div>
             <div class="subinfo-right">
-              <div>${dateText}</div>
-              <div>${slipData.mevcut || ''}</div>
+              <div class="editable-field" contenteditable="true" title="Tarihi düzenle (boş bırakılırsa hafta tarihini kullanır)" onblur="onSlipFieldEdit('${safeDay}', ${slipIndex}, 'tarih', this)">${escapeHtml(dateText)}</div>
+              <div class="editable-field" contenteditable="true" title="Sınıf mevcudunu düzenle" onblur="onSlipFieldEdit('${safeDay}', ${slipIndex}, 'mevcut', this)">${escapeHtml(slipData.mevcut || '')}</div>
             </div>
           </div>
 
@@ -1129,11 +1503,219 @@
           </table>
         </div>
 
-        <div class="slip-footer">
-          Bu kağıdı son derse giren öğretmen idareye verecektir.
-        </div>
+        <div class="slip-footer editable-field" contenteditable="true" title="Alt bilgiyi düzenle (tüm fişlere uygulanır)" onblur="onConfigFieldEdit('footerText', this)">${escapeHtml(cfg.footerText)}</div>
       </div>
       `;
+    }
+
+    /* =========================================================
+       FİŞ ÜZERİNDEN DOĞRUDAN (INLINE) DÜZENLEME FONKSİYONLARI
+       ========================================================= */
+    function onConfigFieldEdit(field, el) {
+      const val = getEditablePlainText(el);
+      if (appData.config[field] !== val) {
+        appData.config[field] = val;
+        autoSave();
+        renderPreview(activeDay);
+        showToast('✓ Fiş başlık/alt bilgi alanı tüm fişlerde güncellendi.');
+      }
+    }
+
+    function onLessonHeaderEdit(colIdx, el) {
+      const val = getEditablePlainText(el);
+      if (!Array.isArray(appData.config.lessonHeaders)) {
+        appData.config.lessonHeaders = DEFAULT_CONFIG.lessonHeaders.slice();
+      }
+      if (appData.config.lessonHeaders[colIdx] !== val) {
+        appData.config.lessonHeaders[colIdx] = val;
+        autoSave();
+        renderPreview(activeDay);
+        showToast('✓ Ders sütun başlığı tüm fişlerde güncellendi.');
+      }
+    }
+
+    function onSlipFieldEdit(dayName, slipIndex, field, el) {
+      const list = appData.slips[dayName];
+      if (!list || !list[slipIndex]) return;
+      const val = getEditablePlainText(el);
+
+      if (field === 'tarih') {
+        const autoDate = getFormattedDateForDay(dayName);
+        if (!val || val === autoDate) {
+          delete list[slipIndex].tarih;
+        } else {
+          list[slipIndex].tarih = val;
+        }
+        autoSave();
+        return;
+      }
+
+      if (list[slipIndex][field] !== val) {
+        list[slipIndex][field] = val;
+        autoSave();
+        // Üstteki kart listesini de anlık senkronize et
+        const gridCards = document.querySelectorAll('#slipsGrid .slip-card-item');
+        if (dayName === activeDay && gridCards[slipIndex]) {
+          const titleEl = gridCards[slipIndex].querySelector('.slip-item-title');
+          const subEl = gridCards[slipIndex].querySelector('.slip-item-sub');
+          if (titleEl) {
+            titleEl.textContent = list[slipIndex].sinif || '';
+            titleEl.title = list[slipIndex].sinif || '';
+          }
+          if (subEl) {
+            subEl.innerHTML = `${escapeHtml(list[slipIndex].dal || '')} • <b>${escapeHtml(list[slipIndex].mevcut || 'Mevcut: -')}</b>`;
+          }
+        }
+      }
+    }
+
+    function onSlipArrayEdit(dayName, slipIndex, arrayField, colIdx, el) {
+      const list = appData.slips[dayName];
+      if (!list || !list[slipIndex]) return;
+      if (!Array.isArray(list[slipIndex][arrayField])) {
+        list[slipIndex][arrayField] = new Array(11).fill('');
+      }
+      const val = getEditablePlainText(el);
+      if (list[slipIndex][arrayField][colIdx] !== val) {
+        list[slipIndex][arrayField][colIdx] = val;
+        autoSave();
+      }
+    }
+
+    function openTeacherPopover(event, dayName, slipIndex, colIdx) {
+      event.stopPropagation();
+      const list = appData.slips[dayName];
+      if (!list || !list[slipIndex]) return;
+      const slip = list[slipIndex];
+      const currentName = (slip.ogretmenler && slip.ogretmenler[colIdx]) ? slip.ogretmenler[colIdx].trim() : '';
+
+      // Datalist'i tüm öğretmenlerle doldur
+      const datalist = document.getElementById('teachersDatalist');
+      if (datalist) {
+        datalist.innerHTML = '';
+        getAllTeachersInSlips().forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          datalist.appendChild(opt);
+        });
+      }
+
+      activeTeacherPopoverState = { dayName, slipIndex, colIdx, oldName: currentName };
+
+      const pop = document.getElementById('teacherQuickPopover');
+      const input = document.getElementById('teacherPopoverInput');
+      const ctx = document.getElementById('teacherPopoverContext');
+      const applyAllWrap = document.getElementById('teacherPopoverApplyAllWrap');
+      const applyAllChk = document.getElementById('teacherPopoverApplyAll');
+
+      const lessonLabel = (slip.dersler && slip.dersler[colIdx]) ? slip.dersler[colIdx].replace(/\n/g, ' ') : `${colIdx + 1}. Ders`;
+      ctx.textContent = `${colIdx + 1}. Ders • ${lessonLabel}`;
+      input.value = currentName;
+
+      if (currentName) {
+        applyAllWrap.style.display = 'flex';
+        applyAllChk.checked = true;
+      } else {
+        applyAllWrap.style.display = 'none';
+        applyAllChk.checked = false;
+      }
+
+      pop.style.display = 'block';
+      const rect = event.currentTarget.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - 155;
+      let top = rect.top - 160;
+      if (left < 12) left = 12;
+      if (left + 320 > window.innerWidth) left = window.innerWidth - 324;
+      if (top < 12) top = rect.bottom + 8;
+      if (top + 170 > window.innerHeight) top = Math.max(12, window.innerHeight - 180);
+
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeTeacherPopover() {
+      const pop = document.getElementById('teacherQuickPopover');
+      if (pop) pop.style.display = 'none';
+      activeTeacherPopoverState = null;
+    }
+
+    function replaceTeacherAcrossApp(oldName, newName, scope = 'ALL_WEEK') {
+      let replacedCount = 0;
+      const targetDays = scope === 'ALL_WEEK' ? DAYS : [activeDay];
+      const re = new RegExp(escapeRegExp(oldName), 'gi');
+
+      targetDays.forEach(day => {
+        (appData.slips[day] || []).forEach(slip => {
+          if (slip.ogretmenler && Array.isArray(slip.ogretmenler)) {
+            for (let i = 0; i < slip.ogretmenler.length; i++) {
+              const currentT = slip.ogretmenler[i] || '';
+              if (currentT.toLowerCase().includes(oldName.toLowerCase())) {
+                slip.ogretmenler[i] = currentT.replace(re, newName).trim();
+                replacedCount++;
+              }
+            }
+          }
+        });
+      });
+
+      // Tüm hafta güncelleniyorsa kayıtlı PDF ders programında da güncelle
+      if (scope === 'ALL_WEEK' && appData.pdf_data) {
+        let pdfChanged = false;
+        Object.values(appData.pdf_data).forEach(cls => {
+          if (cls && cls.gunler) {
+            Object.values(cls.gunler).forEach(slots => {
+              (slots || []).forEach(slot => {
+                if (slot && slot.ogretmen && slot.ogretmen.toLowerCase().includes(oldName.toLowerCase())) {
+                  slot.ogretmen = slot.ogretmen.replace(re, newName).trim();
+                  pdfChanged = true;
+                }
+              });
+            });
+          }
+        });
+        if (pdfChanged) {
+          try { localStorage.setItem('yoklama_pdf_data', JSON.stringify(appData.pdf_data)); } catch (e) {}
+        }
+      }
+
+      return replacedCount;
+    }
+
+    function saveTeacherPopover() {
+      if (!activeTeacherPopoverState) return;
+      const { dayName, slipIndex, colIdx, oldName } = activeTeacherPopoverState;
+      const newName = document.getElementById('teacherPopoverInput').value.trim();
+      const applyAll = document.getElementById('teacherPopoverApplyAll').checked && !!oldName;
+
+      if (oldName === newName) {
+        closeTeacherPopover();
+        return;
+      }
+
+      if (applyAll) {
+        const count = replaceTeacherAcrossApp(oldName, newName, 'ALL_WEEK');
+        closeTeacherPopover();
+        renderCurrentDay();
+        autoSave();
+        showToast(`✓ "${oldName}" → "${newName || '(Boş)'}" tüm fişlerde (${count} derste) güncellendi.`);
+      } else {
+        const list = appData.slips[dayName];
+        if (list && list[slipIndex]) {
+          if (!Array.isArray(list[slipIndex].ogretmenler)) {
+            list[slipIndex].ogretmenler = new Array(11).fill('');
+          }
+          list[slipIndex].ogretmenler[colIdx] = newName;
+        }
+        closeTeacherPopover();
+        renderCurrentDay();
+        autoSave();
+        showToast(`✓ Sadece bu dersin öğretmeni "${newName || '(Boş)'}" olarak güncellendi.`);
+      }
     }
 
     function renderPreview(targetDay) {
@@ -1142,19 +1724,29 @@
 
       if (targetDay === 'ALL') {
         DAYS.forEach(day => {
-          const list = (appData.slips[day] || []).filter(s => s.selected !== false);
-          list.forEach(slip => {
-            container.innerHTML += generateSlipHTML(slip, day);
+          (appData.slips[day] || []).forEach((slip, origIdx) => {
+            if (slip.selected !== false) {
+              container.innerHTML += generateSlipHTML(slip, day, origIdx);
+            }
           });
         });
       } else {
-        const list = (appData.slips[targetDay] || []).filter(s => s.selected !== false);
-        if (list.length === 0) {
+        const list = appData.slips[targetDay] || [];
+        const selectedItems = list
+          .map((slip, origIdx) => ({ slip, origIdx }))
+          .filter(x => x.slip.selected !== false);
+
+        if (selectedItems.length === 0) {
           container.innerHTML = '<div style="background:white; padding:40px; border-radius:8px; color:#64748b; font-weight:600;">Bu gün için seçili yoklama fişi bulunmuyor.</div>';
           return;
         }
-        list.forEach(slip => {
-          container.innerHTML += generateSlipHTML(slip, targetDay);
+        container.innerHTML = `
+          <div class="edit-hint-banner no-print">
+            💡 <b>Doğrudan Düzenleme Aktif:</b> Aşağıdaki fişlerdeki <b>tüm alanlara</b> (üst başlık, sınıf, dal, tarih, mevcut, ders adları, yoklama sütunu, öğretmenler, alt not) tıklayarak değişiklik yapabilirsiniz. Bir <b>öğretmen adı</b> değiştirildiğinde tüm fişlere otomatik uygulanır.
+          </div>
+        `;
+        selectedItems.forEach(({ slip, origIdx }) => {
+          container.innerHTML += generateSlipHTML(slip, targetDay, origIdx);
         });
       }
     }
@@ -1233,7 +1825,7 @@
       preview.innerHTML = '';
       selectedIndices.forEach(idx => {
         if (list[idx]) {
-          preview.innerHTML += generateSlipHTML(list[idx], activeDay);
+          preview.innerHTML += generateSlipHTML(list[idx], activeDay, idx);
         }
       });
 
@@ -1257,7 +1849,7 @@
       if (!list[index]) return;
 
       const preview = document.getElementById('previewContainer');
-      preview.innerHTML = generateSlipHTML(list[index], activeDay);
+      preview.innerHTML = generateSlipHTML(list[index], activeDay, index);
 
       document.getElementById('printModal').style.display = 'none';
 
@@ -1375,6 +1967,15 @@
           });
         });
       });
+      Object.values(appData.pdf_data || {}).forEach(cls => {
+        if (cls && cls.gunler) {
+          Object.values(cls.gunler).forEach(slots => {
+            (slots || []).forEach(s => {
+              if (s && s.ogretmen && s.ogretmen.trim()) teachers.add(s.ogretmen.trim());
+            });
+          });
+        }
+      });
       return Array.from(teachers).sort((a, b) => a.localeCompare(b, 'tr'));
     }
 
@@ -1425,7 +2026,7 @@
       const oldTeacher = document.getElementById('inputSearchTeacher').value.trim();
       const newTeacher = document.getElementById('inputNewTeacherName').value.trim();
       const scopeRadio = document.querySelector('input[name="replaceScope"]:checked');
-      const scope = scopeRadio ? scopeRadio.value : 'ACTIVE_DAY';
+      const scope = scopeRadio ? scopeRadio.value : 'ALL_WEEK';
 
       if (!oldTeacher) {
         alert('Lütfen değiştirilecek öğretmenin adını girin veya listeden seçin!');
@@ -1436,23 +2037,7 @@
         return;
       }
 
-      let replacedCount = 0;
-      const targetDays = scope === 'ALL_WEEK' ? DAYS : [activeDay];
-
-      targetDays.forEach(day => {
-        (appData.slips[day] || []).forEach(slip => {
-          if (slip.ogretmenler && Array.isArray(slip.ogretmenler)) {
-            for (let i = 0; i < slip.ogretmenler.length; i++) {
-              const currentT = slip.ogretmenler[i] || '';
-              if (currentT.toLowerCase().includes(oldTeacher.toLowerCase())) {
-                const re = new RegExp(oldTeacher, 'gi');
-                slip.ogretmenler[i] = currentT.replace(re, newTeacher);
-                replacedCount++;
-              }
-            }
-          }
-        });
-      });
+      const replacedCount = replaceTeacherAcrossApp(oldTeacher, newTeacher, scope);
 
       if (replacedCount === 0) {
         alert(`"${oldTeacher}" isimli öğretmen seçilen kapsamda (${scope === 'ALL_WEEK' ? 'Tüm Hafta' : activeDay}) bulunamadı.`);
@@ -1463,7 +2048,7 @@
       renderCurrentDay();
       autoSave();
 
-      alert(`✓ Başarılı! Toplam ${replacedCount} dersteki öğretmen ismi "${newTeacher}" olarak güncellendi.`);
+      showToast(`✓ "${oldTeacher}" → "${newTeacher}" (${replacedCount} derste) güncellendi.`);
       closeTeacherReplaceModal();
     }
 
@@ -1572,16 +2157,282 @@
     }
 
     /* =========================================================
-       PDF OKUMA & YÜKLEME MODÜLÜ
+       PDF OKUMA & YÜKLEME MODÜLÜ (DİNAMİK KOORDİNAT + GRUP + BİRLEŞTİRME)
        ========================================================= */
-    function openPdfModal() { 
+    function openPdfModal() {
       document.getElementById('pdfModal').style.display = 'flex';
       document.getElementById('pdfProgressArea').style.display = 'none';
+      const summary = document.getElementById('pdfSummaryArea');
+      if (summary) summary.style.display = 'none';
       document.getElementById('pdfProgressBar').style.width = '0%';
       document.getElementById('btnUploadPdf').disabled = false;
       document.getElementById('btnUploadPdf').innerText = "PDF'i Tara ve Güncelle";
     }
     function closePdfModal() { document.getElementById('pdfModal').style.display = 'none'; }
+
+    function matchTeacherByAbbr(candidates, abbr) {
+      if (!candidates || candidates.length === 0) return null;
+      if (candidates.length === 1 || !abbr) return candidates[0];
+      const normAbbr = abbr.replace(/[^A-ZÇĞİÖŞÜa-zçğıöşü]/g, '').toUpperCase();
+      if (!normAbbr) return candidates[0];
+      const firstInitial = normAbbr.charAt(0);
+      const restPart = normAbbr.slice(1, 3);
+      const matched = candidates.find(c => {
+        const words = (c.ogretmen || '').toUpperCase().split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          const surname = words[words.length - 1];
+          return words[0].startsWith(firstInitial) && (restPart ? surname.includes(restPart) : true);
+        }
+        return false;
+      });
+      return matched || candidates[0];
+    }
+
+    function parsePdfPageItems(items, pageHeight, pageNum) {
+      // 1. Sınıf kodu ve sınıf öğretmeni bul (y < 105)
+      let classCode = null;
+      let sinifOgretmeni = '';
+      const topItems = items.filter(it => it.y < 105).sort((a, b) => a.y - b.y || a.x - b.x);
+      const sinifLabel = topItems.find(it => it.text === 'Sınıf' || it.text.startsWith('Sınıf'));
+      if (sinifLabel) {
+        const sameRow = topItems.filter(it => Math.abs(it.y - sinifLabel.y) <= 6 && it.x > sinifLabel.x);
+        const codeParts = [];
+        for (const it of sameRow) {
+          if (it.text === ':') continue;
+          if (it.x > 220 || it.text.includes('Toplam') || it.text.includes('Ders')) break;
+          codeParts.push(it.text.replace(/^:/, '').trim());
+        }
+        const joined = codeParts.filter(Boolean).join(' ').trim();
+        if (joined) classCode = joined;
+
+        const ogrLabel = sameRow.find(it => it.text.includes('Öğretmeni'));
+        if (ogrLabel) {
+          sinifOgretmeni = sameRow
+            .filter(it => it.x > ogrLabel.x + 20 && it.text !== ':')
+            .map(it => it.text.replace(/^:/, '').trim())
+            .filter(Boolean)
+            .join(' ');
+        }
+      }
+      if (!classCode) classCode = `Sinif_${pageNum}`;
+
+      // 2. Sütun merkezlerini dinamik olarak (1)..(11) başlıklarından bul
+      const colHeaders = items
+        .filter(it => /^\(\d+\)$/.test(it.text) && it.y >= 75 && it.y <= 130)
+        .map(it => ({ num: parseInt(it.text.replace(/[()]/g, ''), 10), cx: it.x + (it.w || 12) / 2 }))
+        .sort((a, b) => a.num - b.num);
+
+      const defaultColCenters = [122.2, 164.3, 206.5, 248.6, 290.8, 332.9, 375.1, 417.2, 459.4, 501.5, 543.7];
+      const colCenters = [];
+      for (let c = 0; c < 11; c++) {
+        const found = colHeaders.find(h => h.num === c + 1);
+        colCenters.push(found ? found.cx : defaultColCenters[c]);
+      }
+      const colSpacing = colCenters.length >= 2 ? (colCenters[1] - colCenters[0]) : 42.15;
+      const halfCol = colSpacing / 2 + 1;
+
+      // 3. Alt tablo (Legend) başlangıç Y ve sütun X sınırlarını bul
+      const snoHeader = items.find(it => it.text === 'S.No' || it.text.startsWith('S.No'));
+      const snoY = snoHeader ? snoHeader.y : 370;
+
+      // Legend sütun X sınırları (dinamik + güvenli fallback)
+      const legHeaderItems = items.filter(it => Math.abs(it.y - snoY) <= 10);
+      const findHeaderX = (kw, fallback) => {
+        const h = legHeaderItems.find(it => it.text.includes(kw));
+        return h ? h.x : fallback;
+      };
+      const dersColX = findHeaderX('Ders', 78);
+      const hsColX = findHeaderX('Hs', 230);
+      const ogrColX = findHeaderX('Öğretmeni', 305);
+      const veliColX = findHeaderX('Veli', 520);
+
+      // Legend satırlarını S.No (sıra no) çapalarına göre grupla
+      const legend = {}; // kod -> [{ ad, ogretmen, yer }]
+      const legItems = items.filter(it => it.y > snoY + 6 && it.y < pageHeight - 35);
+      const rowAnchors = legItems
+        .filter(it => /^\d{1,2}$/.test(it.text) && it.x < 77)
+        .sort((a, b) => a.y - b.y);
+
+      for (let i = 0; i < rowAnchors.length; i++) {
+        const anchorY = rowAnchors[i].y;
+        const prevY = i > 0 ? rowAnchors[i - 1].y : anchorY - 16;
+        const nextY = i < rowAnchors.length - 1 ? rowAnchors[i + 1].y : anchorY + 16;
+        const yMin = Math.max(anchorY - 9.5, (prevY + anchorY) / 2);
+        const yMax = Math.min(anchorY + 9.5, (anchorY + nextY) / 2);
+
+        const rowTokens = legItems
+          .filter(it => it.y >= yMin && it.y <= yMax)
+          .sort((a, b) => a.y - b.y || a.x - b.x);
+
+        const kodTokens = rowTokens.filter(it => it.x >= 76 && it.x < 122 && !(it.x < 77 && /^\d+$/.test(it.text)));
+        const adTokens = rowTokens.filter(it => it.x >= 122 && it.x < hsColX - 4);
+        const yerTokens = rowTokens.filter(it => it.x >= hsColX + 10 && it.x < 304);
+        const ogrTokens = rowTokens.filter(it => it.x >= 304 && it.x < veliColX - 6);
+
+        const kod = kodTokens.map(t => t.text).join(' ').trim();
+        const ad = adTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
+        const yer = yerTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
+        const ogretmen = ogrTokens.map(t => t.text).join(' ').replace(/\s+/g, ' ').trim();
+
+        if (kod) {
+          if (!legend[kod]) legend[kod] = [];
+          legend[kod].push({ ad: ad || kod, ogretmen, yer });
+        }
+      }
+
+      // 4. Gün satırlarını dinamik olarak bul
+      const trDays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+      const schedItems = items.filter(it => it.y >= 100 && it.y < snoY - 5);
+
+      const dayAnchors = [];
+      trDays.forEach(dName => {
+        const found = schedItems.find(it => it.text === dName && it.x < 105);
+        if (found) dayAnchors.push({ name: dName, y: found.y });
+      });
+      dayAnchors.sort((a, b) => a.y - b.y);
+
+      const saatRows = schedItems
+        .filter(it => it.text === 'Saat' && it.x < 105)
+        .map(it => it.y)
+        .sort((a, b) => a - b);
+
+      const gunler = {};
+      trDays.forEach(d => {
+        gunler[d] = Array.from({ length: 11 }, () => ({ kod: '', ad: '', ogretmen: '', oda: '' }));
+      });
+
+      const tableLeftX = colCenters[0] - halfCol;
+
+      dayAnchors.forEach((anchor, idx) => {
+        let yMin = anchor.y - 19;
+        let yMax = anchor.y + 19;
+
+        if (idx > 0) {
+          yMin = Math.max(yMin, (dayAnchors[idx - 1].y + anchor.y) / 2);
+        }
+        if (idx < dayAnchors.length - 1) {
+          yMax = Math.min(yMax, (anchor.y + dayAnchors[idx + 1].y) / 2);
+        }
+        // Saat satırlarını dışarıda bırak
+        saatRows.forEach(sy => {
+          if (sy < anchor.y && sy + 9 > yMin) yMin = sy + 9;
+          if (sy > anchor.y && sy - 9 < yMax) yMax = sy - 9;
+        });
+
+        const bandItems = schedItems.filter(it =>
+          it.y >= yMin && it.y <= yMax &&
+          it.x >= tableLeftX &&
+          !/^\d{2}:\d{2}$/.test(it.text)
+        );
+
+        // Geniş bir metin parçası birden fazla sütuna yayıldıysa (örn: "MEGEATÖ MEGEATÖ"), kelimeleri sütunlara böl
+        const normalizedBandItems = [];
+        bandItems.forEach(it => {
+          const words = it.text.split(/\s+/).filter(Boolean);
+          if (words.length > 1 && it.w > colSpacing * 1.15 && !legend[it.text]) {
+            const stepW = it.w / words.length;
+            words.forEach((wText, wi) => {
+              normalizedBandItems.push({
+                x: it.x + wi * stepW,
+                y: it.y,
+                w: stepW,
+                text: wText
+              });
+            });
+          } else {
+            normalizedBandItems.push(it);
+          }
+        });
+
+        // Her öğeyi merkez X koordinatına göre YALNIZCA en yakın tek sütuna ata (geniş kodların komşu sütuna taşmasını önler)
+        const colBuckets = Array.from({ length: 11 }, () => []);
+        normalizedBandItems.forEach(it => {
+          const icx = it.x + (it.w || 0) / 2;
+          let bestCol = -1;
+          let bestDist = Infinity;
+          for (let c = 0; c < 11; c++) {
+            const dist = Math.abs(icx - colCenters[c]);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestCol = c;
+            }
+          }
+          if (bestCol >= 0 && bestDist <= halfCol) {
+            colBuckets[bestCol].push(it);
+          }
+        });
+
+        const daySlots = [];
+        for (let c = 0; c < 11; c++) {
+          const cellItems = colBuckets[c];
+
+          if (cellItems.length === 0) {
+            daySlots.push({ kod: '', ad: '', ogretmen: '', oda: '' });
+            continue;
+          }
+
+          // Hücre içindeki metinleri Y satırlarına göre grupla (üstten alta: kod, öğretmen kısaltması, oda)
+          cellItems.sort((a, b) => a.y - b.y || a.x - b.x);
+          const cellLines = [];
+          cellItems.forEach(it => {
+            const last = cellLines[cellLines.length - 1];
+            if (last && Math.abs(last.y - it.y) <= 3.5) {
+              last.parts.push(it.text);
+            } else {
+              cellLines.push({ y: it.y, parts: [it.text] });
+            }
+          });
+
+          const lineTexts = cellLines.map(l => l.parts.join(' ').trim()).filter(Boolean);
+          const kod = lineTexts[0] || '';
+          const ogrKisa = lineTexts[1] || '';
+          const oda = lineTexts[2] || '';
+
+          const legMatch = matchTeacherByAbbr(legend[kod], ogrKisa);
+          const ad = legMatch ? legMatch.ad : kod;
+          const ogretmen = (legMatch && legMatch.ogretmen) ? legMatch.ogretmen : ogrKisa;
+
+          daySlots.push({ kod, ad, ogretmen, oda });
+        }
+        gunler[anchor.name] = daySlots;
+      });
+
+      return {
+        sinif_kodu: classCode,
+        sinif_ogretmeni: sinifOgretmeni,
+        gunler: gunler
+      };
+    }
+
+    function syncExistingSlipsFromPdf(newPdfData) {
+      let syncedCount = 0;
+      DAYS.forEach(day => {
+        const trDay = TR_DAY_MAP[day];
+        (appData.slips[day] || []).forEach(slip => {
+          let targetCode = slip.sinif_kodu || '';
+          // Birleştirilmiş sınıf kodu (örn: "12-C+12-G") ise ilk sınıfın programını al
+          if (targetCode.includes('+')) {
+            targetCode = targetCode.split('+')[0].trim();
+          }
+          if (targetCode && newPdfData[targetCode] && newPdfData[targetCode].gunler && newPdfData[targetCode].gunler[trDay]) {
+            const slots = newPdfData[targetCode].gunler[trDay];
+            const hasAny = slots.some(s => s && (s.ad || s.kod));
+            if (hasAny) {
+              slip.dersler = new Array(11).fill('');
+              slip.ogretmenler = new Array(11).fill('');
+              slots.forEach((s, idx) => {
+                if (idx < 11) {
+                  slip.dersler[idx] = s.ad || s.kod || '';
+                  slip.ogretmenler[idx] = s.ogretmen || '';
+                }
+              });
+              syncedCount++;
+            }
+          }
+        });
+      });
+      return syncedCount;
+    }
 
     async function uploadPdfClientSide() {
       const fileInput = document.getElementById('pdfFileInput');
@@ -1602,10 +2453,13 @@
       const progressArea = document.getElementById('pdfProgressArea');
       const progressText = document.getElementById('pdfProgressText');
       const progressBar = document.getElementById('pdfProgressBar');
+      const summaryArea = document.getElementById('pdfSummaryArea');
+      const shouldSync = document.getElementById('chkSyncExistingSlips') ? document.getElementById('chkSyncExistingSlips').checked : true;
 
       btn.disabled = true;
       btn.innerText = 'Taranıyor...';
       progressArea.style.display = 'block';
+      if (summaryArea) summaryArea.style.display = 'none';
 
       try {
         const arrayBuffer = await file.arrayBuffer();
@@ -1613,7 +2467,6 @@
         const totalPages = pdf.numPages;
 
         const newPdfData = {};
-        const colCenters = [112, 154, 196, 238, 280, 322, 364, 406, 448, 490, 532];
 
         for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
           progressText.innerText = `Sayfalar işleniyor: ${pageNum} / ${totalPages}`;
@@ -1626,91 +2479,47 @@
           const items = textContent.items.map(it => {
             const tx = it.transform[4];
             const ty = viewport.height - it.transform[5];
-            return { x: tx, y: ty, text: it.str.trim() };
+            return { x: tx, y: ty, w: it.width || 0, text: it.str.trim() };
           }).filter(it => it.text.length > 0);
 
-          let classCode = null;
-          for (let i = 0; i < items.length; i++) {
-            if (items[i].text === ':' && i > 0 && items[i-1].text.includes('Sınıf')) {
-              if (i + 1 < items.length) {
-                classCode = items[i+1].text.replace(/^:/, '').trim();
-                break;
-              }
-            } else if (items[i].text.startsWith(':') && items[i].text.length > 1 && i < 15) {
-              classCode = items[i].text.replace(/^:/, '').trim();
-              break;
-            }
-          }
-          if (!classCode) classCode = `Sinif_${pageNum}`;
-
-          const legend = {};
-          const legendRows = {};
-          items.filter(it => it.y > 380).forEach(it => {
-            const ry = Math.round(it.y / 12) * 12;
-            if (!legendRows[ry]) legendRows[ry] = [];
-            legendRows[ry].push(it);
-          });
-
-          Object.values(legendRows).forEach(rowItems => {
-            rowItems.sort((a, b) => a.x - b.x);
-            const kodItem = rowItems.find(it => it.x >= 70 && it.x <= 110 && !/^\d+$/.test(it.text));
-            const adItems = rowItems.filter(it => it.x >= 120 && it.x <= 235);
-            const ogrItems = rowItems.filter(it => it.x >= 300);
-
-            if (kodItem) {
-              legend[kodItem.text] = {
-                ad: adItems.map(a => a.text).join(' '),
-                ogretmen: ogrItems.map(o => o.text).join(' ')
-              };
-            }
-          });
-
-          const daysMap = {
-            'Pazartesi': 138,
-            'Salı': 176,
-            'Çarşamba': 214,
-            'Perşembe': 252,
-            'Cuma': 310
-          };
-          const gunler = {};
-
-          Object.entries(daysMap).forEach(([gunName, targetY]) => {
-            const rowY = targetY - 14;
-            const dersKodSpans = items.filter(it => Math.abs(it.y - rowY) <= 8 && it.x > 95);
-            const ogrSpans = items.filter(it => Math.abs(it.y - (rowY + 12)) <= 8 && it.x > 95);
-
-            const daySlots = [];
-            for (let c = 0; c < 11; c++) {
-              const cx = colCenters[c];
-              const span = dersKodSpans.find(it => Math.abs(it.x - cx) <= 22);
-              const ogrSpan = ogrSpans.find(it => Math.abs(it.x - cx) <= 22);
-
-              if (span && span.text) {
-                const kod = span.text;
-                const ad = (legend[kod] && legend[kod].ad) ? legend[kod].ad : kod;
-                const ogr = (legend[kod] && legend[kod].ogretmen) ? legend[kod].ogretmen : (ogrSpan ? ogrSpan.text : '');
-                daySlots.push({ kod, ad, ogretmen: ogr });
-              } else {
-                daySlots.push({ kod: '', ad: '', ogretmen: '' });
-              }
-            }
-            gunler[gunName] = daySlots;
-          });
-
-          newPdfData[classCode] = {
-            sinif_kodu: classCode,
-            gunler: gunler
-          };
+          const parsedPage = parsePdfPageItems(items, viewport.height, pageNum);
+          newPdfData[parsedPage.sinif_kodu] = parsedPage;
         }
 
         appData.pdf_data = newPdfData;
         appData.pdf_classes = Object.keys(newPdfData);
-        localStorage.setItem('yoklama_pdf_data', JSON.stringify(newPdfData));
+        analyzePdfRelationships(newPdfData);
 
-        alert(`✓ Başarılı! ${Object.keys(newPdfData).length} sınıfın ders programı okundu ve güncellendi.`);
-        closePdfModal();
+        try {
+          localStorage.setItem('yoklama_pdf_data', JSON.stringify(newPdfData));
+        } catch (storageErr) {
+          console.warn('localStorage kota uyarısı:', storageErr);
+        }
+
+        let syncedCount = 0;
+        if (shouldSync) {
+          syncedCount = syncExistingSlipsFromPdf(newPdfData);
+          autoSave();
+        }
+
+        const totalClasses = appData.pdf_classes.length;
+        const groupedParentCount = Object.keys(pdfMeta.groups).length;
+        const mergedSessionsCount = Object.values(pdfMeta.mergedByDay).reduce((acc, arr) => acc + arr.length, 0);
+
+        if (summaryArea) {
+          summaryArea.innerHTML = `
+            <b>✓ PDF Başarıyla Okundu ve Hafızaya Alındı!</b><br>
+            • Toplam Sınıf / Grup Sayfası: <b>${totalClasses}</b><br>
+            • Alt Gruplu Sınıf (1./2./3. Grup): <b>${groupedParentCount} sınıf</b><br>
+            • Tespit Edilen Birleştirilmiş Sınıf Oturumu: <b>${mergedSessionsCount} gün/oturum</b>
+            ${shouldSync ? `<br>• Mevcut Fişlerden Güncellenen: <b>${syncedCount} fiş</b>` : ''}
+          `;
+          summaryArea.style.display = 'block';
+        }
+
         renderDaysTabs();
         renderCurrentDay();
+        showToast(`✓ ${totalClasses} sınıf okundu (${groupedParentCount} gruplu, ${mergedSessionsCount} birleştirilmiş).`, 5000);
 
       } catch (err) {
         console.error("PDF okuma hatası:", err);
@@ -1722,12 +2531,13 @@
     }
 
     /* =========================================================
-       SINIF EKLEME MODAL FONKSİYONLARI
+       SINIF EKLEME MODAL FONKSİYONLARI (GRUP + BİRLEŞTİRME DESTEKLİ)
        ========================================================= */
     function openAddClassModal() {
       document.getElementById('addClassModalTitle').innerText = `${activeDay} Gününe Sınıf Ekle`;
       currentProgFilter = 'ALL';
       currentGradeFilter = 'ALL';
+      currentSpecialFilter = 'ALL';
       updateFilterPillsUI();
       renderClassPickerGrid();
       document.getElementById('addClassModal').style.display = 'flex';
@@ -1749,6 +2559,12 @@
       renderClassPickerGrid();
     }
 
+    function setSpecialFilter(val) {
+      currentSpecialFilter = val;
+      updateFilterPillsUI();
+      renderClassPickerGrid();
+    }
+
     function updateFilterPillsUI() {
       document.querySelectorAll('#progFilterContainer .filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.innerText.includes(currentProgFilter) || (currentProgFilter === 'ALL' && btn.innerText === 'Tümü'));
@@ -1756,16 +2572,53 @@
       document.querySelectorAll('#gradeFilterContainer .filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.innerText.includes(currentGradeFilter) || (currentGradeFilter === 'ALL' && btn.innerText === 'Tümü'));
       });
+      document.querySelectorAll('#specialFilterContainer .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-val') === currentSpecialFilter);
+      });
+    }
+
+    function classHasLessonsOnDay(code, trDay) {
+      const slots = (appData.pdf_data[code] && appData.pdf_data[code].gunler && appData.pdf_data[code].gunler[trDay]) || [];
+      return slots.some(s => s && (s.ad || s.kod));
     }
 
     function renderClassPickerGrid() {
       const grid = document.getElementById('pickerGrid');
+      const mergedBanner = document.getElementById('mergedClassesBanner');
       grid.innerHTML = '';
+
+      const trDay = TR_DAY_MAP[activeDay];
+      const dayMergedList = (pdfMeta.mergedByDay && pdfMeta.mergedByDay[trDay]) || [];
+      const mergedClassSet = new Set();
+      dayMergedList.forEach(m => m.classes.forEach(c => mergedClassSet.add(c)));
+
+      // Birleştirilmiş sınıflar banner'ı (o gün için tespit edilenler)
+      if (mergedBanner) {
+        if (dayMergedList.length > 0) {
+          mergedBanner.style.display = 'block';
+          let btnsHtml = dayMergedList.map((m, i) => {
+            const roomBadge = m.room ? ` (Oda: ${escapeHtml(m.room)})` : '';
+            return `<button class="merged-pick-btn" onclick="addMergedClassesByIndex(${i})">🔗 ${escapeHtml(m.label)}${roomBadge}</button>`;
+          }).join('');
+          mergedBanner.innerHTML = `
+            <div class="merged-banner-title">🔗 ${activeDay} Günü Tespit Edilen Birleştirilmiş Sınıflar (Tek Tıkla Ortak Fiş Ekle):</div>
+            <div class="merged-btn-list">${btnsHtml}</div>
+          `;
+        } else {
+          mergedBanner.style.display = 'none';
+        }
+      }
 
       const filtered = appData.pdf_classes.filter(code => {
         const { prog, grade } = analyzeClass(code);
         if (currentProgFilter !== 'ALL' && prog !== currentProgFilter) return false;
         if (currentGradeFilter !== 'ALL' && grade !== currentGradeFilter) return false;
+
+        const info = pdfMeta.classInfo[code] || {};
+        const hasLessons = classHasLessonsOnDay(code, trDay);
+        if (currentSpecialFilter === 'HAS_LESSONS' && !hasLessons) return false;
+        if (currentSpecialFilter === 'GROUPED' && !(info.isGroup || (info.subGroups && info.subGroups.length > 0))) return false;
+        if (currentSpecialFilter === 'MERGED' && !mergedClassSet.has(code)) return false;
         return true;
       });
 
@@ -1778,21 +2631,40 @@
 
       filtered.forEach(code => {
         const { prog, grade } = analyzeClass(code);
-        const btn = document.createElement('button');
-        btn.className = 'picker-btn';
+        const info = pdfMeta.classInfo[code] || {};
+        const hasLessons = classHasLessonsOnDay(code, trDay);
+        const activeSubGroups = (info.subGroups || []).filter(sg => classHasLessonsOnDay(sg, trDay));
+
+        let extraBadges = '';
+        if (info.isGroup) {
+          extraBadges += `<span class="badge-group">${info.groupNo}. Grup (${escapeHtml(info.parentClass)})</span>`;
+        } else if (activeSubGroups.length > 0) {
+          extraBadges += `<span class="badge-group">👥 ${activeSubGroups.length + 1} Grup Aktif</span>`;
+        }
+        if (mergedClassSet.has(code)) {
+          extraBadges += `<span class="badge-merged">🔗 Birleştirilmiş</span>`;
+        }
+        if (!hasLessons) {
+          extraBadges += `<span style="font-size:0.62rem; color:#94a3b8;">Bu gün ders yok</span>`;
+        }
+
+        const btn = document.createElement('div');
+        btn.className = 'picker-btn' + (!hasLessons ? ' is-empty-day' : '');
         btn.innerHTML = `
-          <span>${code}</span>
+          <span>${escapeHtml(code)}</span>
           <span class="badge-prog">${prog} • ${grade}. Snf</span>
+          ${extraBadges}
+          ${(!info.isGroup && activeSubGroups.length > 0)
+            ? `<button class="btn-add-all-groups" onclick="event.stopPropagation(); addAllGroupsToActiveDay('${escapeHtml(code)}')">+ Tüm Grupları Ekle</button>`
+            : ''}
         `;
         btn.onclick = () => addClassToActiveDay(code);
         grid.appendChild(btn);
       });
     }
 
-    function addClassToActiveDay(code) {
-      const { fullTitle, dalTitle } = generateTitleAndDal(code);
-      const trDay = TR_DAY_MAP[activeDay];
-
+    function buildSlipFromPdfCode(code, trDay, groupLabelOverride = '') {
+      const { fullTitle, dalTitle } = generateTitleAndDal(code, groupLabelOverride);
       let dersler = new Array(11).fill('');
       let ogretmenler = new Array(11).fill('');
 
@@ -1806,7 +2678,7 @@
         });
       }
 
-      const newSlip = {
+      return {
         sinif: fullTitle,
         dal: dalTitle,
         mevcut: 'Sınıf Mevcudu: 18',
@@ -1815,6 +2687,11 @@
         selected: true,
         sinif_kodu: code
       };
+    }
+
+    function addClassToActiveDay(code) {
+      const trDay = TR_DAY_MAP[activeDay];
+      const newSlip = buildSlipFromPdfCode(code, trDay);
 
       if (!appData.slips[activeDay]) appData.slips[activeDay] = [];
       appData.slips[activeDay].push(newSlip);
@@ -1823,7 +2700,64 @@
       renderDaysTabs();
       renderCurrentDay();
       autoSave();
-      alert(`✓ ${code} sınıfı ${activeDay} gününe eklendi!`);
+      showToast(`✓ ${code} sınıfı ${activeDay} gününe eklendi.`);
+    }
+
+    function addAllGroupsToActiveDay(baseCode) {
+      const trDay = TR_DAY_MAP[activeDay];
+      const info = pdfMeta.classInfo[baseCode];
+      const groupCodes = [baseCode, ...((info && info.subGroups) || []).filter(sg => classHasLessonsOnDay(sg, trDay))];
+
+      if (!appData.slips[activeDay]) appData.slips[activeDay] = [];
+      groupCodes.forEach((gc, idx) => {
+        const grpLabel = `${idx + 1}. Grup`;
+        appData.slips[activeDay].push(buildSlipFromPdfCode(gc, trDay, grpLabel));
+      });
+
+      closeAddClassModal();
+      renderDaysTabs();
+      renderCurrentDay();
+      autoSave();
+      showToast(`✓ ${groupCodes.join(' + ')} (${groupCodes.length} grup) ${activeDay} gününe eklendi.`);
+    }
+
+    function addMergedClassesByIndex(mergedIdx) {
+      const trDay = TR_DAY_MAP[activeDay];
+      const dayMergedList = (pdfMeta.mergedByDay && pdfMeta.mergedByDay[trDay]) || [];
+      const mergedItem = dayMergedList[mergedIdx];
+      if (!mergedItem || !mergedItem.classes || mergedItem.classes.length < 2) return;
+
+      const codes = mergedItem.classes;
+      const { fullTitle, dalTitle } = generateMergedTitleAndDal(codes);
+      const firstCode = codes[0];
+      let dersler = new Array(11).fill('');
+      let ogretmenler = new Array(11).fill('');
+
+      if (appData.pdf_data[firstCode] && appData.pdf_data[firstCode].gunler[trDay]) {
+        appData.pdf_data[firstCode].gunler[trDay].forEach((s, idx) => {
+          if (idx < 11) {
+            dersler[idx] = s.ad || s.kod || '';
+            ogretmenler[idx] = s.ogretmen || '';
+          }
+        });
+      }
+
+      if (!appData.slips[activeDay]) appData.slips[activeDay] = [];
+      appData.slips[activeDay].push({
+        sinif: fullTitle,
+        dal: dalTitle,
+        mevcut: 'Sınıf Mevcudu: 18',
+        dersler: dersler,
+        ogretmenler: ogretmenler,
+        selected: true,
+        sinif_kodu: codes.join('+')
+      });
+
+      closeAddClassModal();
+      renderDaysTabs();
+      renderCurrentDay();
+      autoSave();
+      showToast(`✓ Birleştirilmiş sınıf (${codes.join(' + ')}) ${activeDay} gününe eklendi.`);
     }
 
     let saveTimeout = null;
@@ -1837,8 +2771,9 @@
     function saveConfiguration(showAlert = false) {
       try {
         localStorage.setItem('yoklama_slips', JSON.stringify(appData.slips));
+        localStorage.setItem('yoklama_config', JSON.stringify(appData.config));
         if (showAlert) {
-          alert('✓ Seçimleriniz tarayıcınıza başarıyla kaydedildi!');
+          showToast('✓ Tüm seçimler ve düzenlemeler tarayıcınıza kaydedildi.');
         }
       } catch (err) {
         console.error('Kaydetme hatası:', err);
